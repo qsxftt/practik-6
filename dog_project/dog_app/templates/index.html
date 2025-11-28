@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея пород собак</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #6b8cbc;
+            --accent: #ff9a76;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+        }
+        
+        .breed-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 0;
+        }
+        
+        .breed-list li {
+            padding: 0.75rem 1.25rem;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+        }
+        
+        .breed-list li:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .breed-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e9ecef;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(74, 111, 165, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .dog-image {
+            border-radius: 10px;
+            object-fit: cover;
+            height: 250px;
+            width: 100%;
+            transition: transform 0.3s;
+        }
+        
+        .dog-image:hover {
+            transform: scale(1.03);
+        }
+        
+        .image-card {
+            margin-bottom: 2rem;
+        }
+        
+        .image-card .card-body {
+            padding: 1.5rem;
+        }
+        
+        .breed-name {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #6c757d;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #dee2e6;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            font-weight: 700;
+            margin: 2rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 1.5rem 0;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1><i class="fas fa-paw me-2"></i>Галерея пород собак</h1>
+                    <p>Исследуйте разнообразие пород собак и наслаждайтесь их фотографиями</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <span class="badge bg-light text-primary p-2">Найдено пород: {{ breeds|length }}</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="row">
+            <!-- Левая колонка - список пород -->
+            <div class="col-lg-4 mb-4">
+                <div class="card">
+                    <div class="card-header d-flex align-items-center">
+                        <i class="fas fa-list me-2"></i>
+                        <span>Доступные породы</span>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if breeds %}
+                            <ol class="breed-list">
+                                {% for breed in breeds %}
+                                    <li>{{ breed }}</li>
+                                {% endfor %}
+                            </ol>
+                        {% else %}
+                            <div class="empty-state">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <p>Не удалось загрузить список пород</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Форма выбора пород -->
+                <div class="card mt-4">
+                    <div class="card-header d-flex align-items-center">
+                        <i class="fas fa-search me-2"></i>
+                        <span>Поиск изображений</span>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="breeds" class="form-label">Введите породы через запятую:</label>
+                                <input type="text" class="form-control" id="breeds" name="breeds" 
+                                       placeholder="например: african, chow, dingo" value="{{ request.POST.breeds|default:'' }}">
+                                <div class="form-text">Используйте английские названия пород из списка слева</div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-images me-2"></i>Показать фотографии
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Правая колонка - изображения -->
+            <div class="col-lg-8">
+                <h2 class="section-title">
+                    <i class="fas fa-camera me-2"></i>Фотографии собак
+                </h2>
+                
+                {% if images %}
+                    <div class="row">
+                        {% for image in images %}
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card image-card">
+                                    <img src="{{ image.url }}" class="dog-image" alt="{{ image.breed }}">
+                                    <div class="card-body">
+                                        <div class="breed-name">{{ image.breed }}</div>
+                                        <a href="{{ image.url }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-external-link-alt me-1"></i>Открыть оригинал
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="card">
+                        <div class="empty-state">
+                            <i class="fas fa-dog"></i>
+                            <h4>Пока нет изображений</h4>
+                            <p>Введите названия пород в форме слева, чтобы увидеть их фотографии</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Галерея пород собак</h5>
+                    <p>Проект использует DogAPI для получения данных о породах и их изображений.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Разработано с <i class="fas fa-heart text-danger"></i> для любителей собак</p>
+                    <p>API: <a href="https://dog.ceo/dog-api/" class="text-light">DogCEO API</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

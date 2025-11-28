@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ book.title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .book-header {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .book-info {
+            margin-bottom: 15px;
+        }
+        .book-description {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #007cba;
+            margin: 20px 0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background-color: #007cba;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .back-link:hover {
+            background-color: #005a87;
+        }
+    </style>
+</head>
+<body>
+    <div class="book-header">
+        <h1>{{ book.title }}</h1>
+        <h2>{{ book.author }}</h2>
+    </div>
+    
+    <div class="book-details">
+        <div class="book-info">
+            <strong>Год издания:</strong> {{ book.publication_year }}
+        </div>
+        <div class="book-info">
+            <strong>ISBN:</strong> {{ book.isbn }}
+        </div>
+        <div class="book-info">
+            <strong>Жанр:</strong> {{ book.genre }}
+        </div>
+        <div class="book-info">
+            <strong>Количество страниц:</strong> {{ book.pages }}
+        </div>
+        <div class="book-info">
+            <strong>Издательство:</strong> {{ book.publisher }}
+        </div>
+        
+        <div class="book-description">
+            <h3>Описание</h3>
+            <p>{{ book.description }}</p>
+        </div>
+    </div>
+    
+    <a href="javascript:history.back()" class="back-link">← Назад к списку книг</a>
+</body>
+</html>
